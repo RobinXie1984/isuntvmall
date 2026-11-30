@@ -3,6 +3,12 @@
 Earlier releases are recorded in the repository's Git history and linked
 release notes in `README.md`.
 
+## 2026-11-30 HKT
+
+- Give the 17 homepage MALOVE and HONAYIN clips individual ivory covers
+  sourced from approved footage and original brand photos. Keep the pinned
+  introduction, clip order and playback.
+
 ## 2026-11-27 HKT
 
 - Use the horizontal navigation for the Mall catalogue, with separate Bags

@@ -3,10 +3,13 @@ import type { Broadcast } from "@/lib/broadcasts/contracts";
 import { brandFilms, filmCopy, productFilmPlaybackUrl } from "@/lib/broadcasts/product-films";
 import { showcaseBrands, brandProducts } from "@/lib/brand-showcase";
 import { exhibitionFilmLeads, exhibitionProducts } from "@/lib/data/homepage-exhibition";
+import homepageFilmPosters from "@/lib/data/homepage-film-posters.json";
 import { ProductCard } from "@/components/product/product-card";
 import { SourcePhoto } from "@/components/product/source-photo";
 import type { Product } from "@/types/commerce";
 import type { StoreLocale } from "@/lib/store-profile";
+
+const reviewedHomepagePosters: Readonly<Record<string, string>> = homepageFilmPosters;
 
 const labels = {
   en: { title: "Discover the brands", showcase: "Featured brands", collection: "View collection and films", replays: "Watch the previews" },
@@ -63,7 +66,7 @@ export function BrandShowcase({
                 <div className="brand-film-grid" role="group" aria-label={`${brand.name} · ${videoCopy.title}`}>
                   {films.map((film, index) => (
                     <video key={film.id} className="brand-film-tile" controls playsInline preload="none"
-                      poster={(film.id === feature?.id && feature.poster) || film.poster} aria-label={`${brand.name} · ${videoCopy.title} ${index + 1}`}>
+                      poster={(curated && reviewedHomepagePosters[film.id]) || film.poster} aria-label={`${brand.name} · ${videoCopy.title} ${index + 1}`}>
                       <source src={productFilmPlaybackUrl(film)} type="video/mp4" />
                     </video>
                   ))}
